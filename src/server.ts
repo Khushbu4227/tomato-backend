@@ -1,19 +1,11 @@
-import { createServer } from "node:http";
 
-const PORT = 3000;
+import app from "./app/app.js";
 
-const server = createServer((_req, res) => {
-  res.writeHead(200, {
-    "Content-Type": "application/json",
-  });
+const PORT = Number(process.env.PORT) || 3000;
 
-  res.end(
-    JSON.stringify({
-      message: "Tomato Backend is running!",
-    }),
-  );
+const server = app.listen(PORT, () => {
+  console.log(`Tomato Backend running on http://localhost:${PORT}`);
+  console.log(`Health check: http://localhost:${PORT}/health`);
 });
 
-server.listen(PORT, () => {
-  console.log(`Tomato backend running on http://localhost:${PORT}`);
-});
+export default server;

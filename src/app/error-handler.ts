@@ -1,4 +1,3 @@
-
 import type { ErrorRequestHandler } from "express";
 
 export const errorHandler: ErrorRequestHandler = (
@@ -7,7 +6,10 @@ export const errorHandler: ErrorRequestHandler = (
   res,
   _next,
 ) => {
-  console.error("Application Error:", error);
+  console.error(
+    "Application Error:",
+    error instanceof Error ? error.stack : error,
+  );
 
   res.status(500).json({
     status: "error",

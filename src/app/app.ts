@@ -1,4 +1,4 @@
-
+import authRoutes from "../routes/auth.routes.js";
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
@@ -9,6 +9,7 @@ const app = express();
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
+app.use("/api/auth", authRoutes);
 
 // Health check route
 app.get("/health", (_req, res) => {

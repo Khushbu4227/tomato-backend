@@ -1,22 +1,33 @@
-
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
 
 import authRoutes from "../routes/auth.routes.js";
 import orderRoutes from "../routes/order.routes.js";
-
+import paymentRoutes from "../routes/payment.routes.js";
 import { errorHandler } from "./error-handler.js";
 
 const app = express();
 
 app.use(helmet());
 app.use(cors());
-app.use(express.json());
+
+// Preserve original request body for payment webhook signature verification.
+app.use(
+  express.json({
+    verify: (req, _res, buffer) => {
+      if (req.url === "/api/payments/webhook") {
+        (req as express.Request & { rawBody?: Buffer }).rawBody =
+          Buffer.from(buffer);
+      }
+    },
+  }),
+);
 
 // API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/payments", paymentRoutes);
 
 // Health check route
 app.get("/health", (_req, res) => {

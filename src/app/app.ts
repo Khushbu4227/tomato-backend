@@ -1,3 +1,4 @@
+
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
@@ -5,6 +6,8 @@ import cors from "cors";
 import authRoutes from "../routes/auth.routes.js";
 import orderRoutes from "../routes/order.routes.js";
 import paymentRoutes from "../routes/payment.routes.js";
+import riderRoutes from "../routes/rider.routes.js";
+
 import { errorHandler } from "./error-handler.js";
 
 const app = express();
@@ -28,6 +31,7 @@ app.use(
 app.use("/api/auth", authRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/riders", riderRoutes);
 
 // Health check route
 app.get("/health", (_req, res) => {

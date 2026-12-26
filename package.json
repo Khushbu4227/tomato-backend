@@ -29,6 +29,7 @@
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.23.1",
+    "redis": "^6.4.0",
     "zod": "^4.6.7"
   },
   "overrides": {

@@ -2,12 +2,15 @@
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
+import swaggerUi from "swagger-ui-express";
 
 import authRoutes from "../routes/auth.routes.js";
 import orderRoutes from "../routes/order.routes.js";
 import paymentRoutes from "../routes/payment.routes.js";
 import riderRoutes from "../routes/rider.routes.js";
 import evalRoutes from "../routes/eval.routes.js";
+
+import openApiSpec from "../docs/openapi.js";
 
 import { errorHandler } from "./error-handler.js";
 
@@ -27,6 +30,18 @@ app.use(
     },
   }),
 );
+
+// API documentation
+app.use(
+  "/docs",
+  swaggerUi.serve,
+  swaggerUi.setup(openApiSpec),
+);
+
+// OpenAPI JSON specification
+app.get("/docs.json", (_req, res) => {
+  res.status(200).json(openApiSpec);
+});
 
 // API routes
 app.use("/api/auth", authRoutes);

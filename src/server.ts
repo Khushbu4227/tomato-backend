@@ -1,4 +1,5 @@
 
+
 import "dotenv/config";
 
 import app from "./app/app.js";
@@ -13,15 +14,23 @@ import {
   stopRiderOfflineWorker,
 } from "./workers/rider-offline.worker.js";
 
+import {
+  startDispatchWorker,
+  stopDispatchWorker,
+} from "./workers/dispatch.worker.js";
+
 const PORT = Number(process.env.PORT) || 3000;
 
 const startServer = async (): Promise<void> => {
   try {
-    // Connect Redis before starting the server.
+    // Connect Redis before starting background workers.
     await connectRedis();
 
-    // Start background rider offline monitoring.
+    // Start rider offline monitoring.
     startRiderOfflineWorker();
+
+    // Start asynchronous delivery dispatch.
+    startDispatchWorker();
 
     const server = app.listen(PORT, () => {
       console.log(`Tomato Backend running on http://localhost:${PORT}`);
@@ -33,6 +42,7 @@ const startServer = async (): Promise<void> => {
       console.log("Shutting down Tomato Backend...");
 
       stopRiderOfflineWorker();
+      stopDispatchWorker();
 
       server.close(() => {
         void disconnectRedis().finally(() => {
@@ -47,6 +57,7 @@ const startServer = async (): Promise<void> => {
     console.error("Failed to start Tomato Backend:", error);
 
     stopRiderOfflineWorker();
+    stopDispatchWorker();
 
     await disconnectRedis().catch(() => undefined);
 
